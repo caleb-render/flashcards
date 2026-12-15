@@ -1,0 +1,16 @@
+{
+  "terms": [
+    {
+      "id": "ease-factor",
+      "term": "Ease factor",
+      "definition": "A multiplier used to calculate longer review intervals. It starts at 2.5 for a new card rated in Study.",
+      "refs": [
+        {
+          "path": "src/progress.ts",
+          "symbol": "schedule",
+          "line": 85
+        }
+      ]
+    }
+  ]
+}

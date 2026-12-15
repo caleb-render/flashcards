@@ -1,0 +1,7 @@
+{
+  "title": "How Flashcards works",
+  "description": "Try all five question types while learning how the app schedules reviews.",
+  "repos": { "app": { "path": ".", "watch": ["src/progress.ts"] } },
+  "defaultRepo": "app",
+  "topics": ["overview"]
+}

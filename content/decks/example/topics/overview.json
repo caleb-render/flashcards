@@ -1,0 +1,99 @@
+{
+  "id": "overview",
+  "title": "Review scheduling",
+  "level": "mixed",
+  "summary": "Each rating sets the next review time. The interval measures the gap in days, and the ease factor helps scale future intervals.\n\nStudy and Test share progress. A missed test question can bring a reviewed card back early.",
+  "diagram": "flowchart LR\n  Rating --> Schedule --> Save\n  MissedTestAnswer --> Save",
+  "refs": [
+    {
+      "path": "src/progress.ts",
+      "symbol": "rate",
+      "line": 121
+    }
+  ],
+  "cards": [
+    {
+      "id": "overview/missed",
+      "type": "qa",
+      "level": "interaction",
+      "prompt": "You miss a Test question on a reviewed card due next week. When can you review it in Study?",
+      "answer": "Immediately. The app sets its due time to now and resets its interval and success streak.",
+      "refs": [
+        {
+          "path": "src/progress.ts",
+          "symbol": "recordTest",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "id": "overview/storage",
+      "type": "mcq",
+      "level": "high",
+      "prompt": "Where does the app save your ratings?",
+      "choices": [
+        "In the deck JSON",
+        "In browser localStorage",
+        "In a server database"
+      ],
+      "correct": [
+        1
+      ],
+      "refs": [
+        {
+          "path": "src/progress.ts",
+          "symbol": "commit",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "id": "overview/again",
+      "type": "tf",
+      "level": "low",
+      "statement": "Rating a card Again increases its ease factor.",
+      "correct": false,
+      "explanation": "Again reduces ease by 0.2, down to a minimum of 1.3.",
+      "refs": [
+        {
+          "path": "src/progress.ts",
+          "symbol": "schedule",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "id": "overview/mature",
+      "type": "cloze",
+      "level": "low",
+      "text": "A reviewed card becomes mature at an interval of {{21|twenty-one}} days.",
+      "refs": [
+        {
+          "path": "src/progress.ts",
+          "symbol": "status",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "id": "overview/intervals",
+      "type": "order",
+      "level": "high",
+      "prompt": "Rank these first ratings by time until the next scheduled review, shortest first.",
+      "items": [
+        "Again",
+        "Hard",
+        "Good",
+        "Easy"
+      ],
+      "explanation": "The scheduler sets one minute, half a day, one day and four days respectively.",
+      "refs": [
+        {
+          "path": "src/progress.ts",
+          "symbol": "schedule",
+          "line": 85
+        }
+      ]
+    }
+  ]
+}
