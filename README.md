@@ -23,18 +23,16 @@ to the repo you want to study. Copy the prompt below, replacing **how password
 reset links expire** with your topic and **~/projects/my-app** with the path
 to your local checkout.
 
-```text
-Create a new deck of 10 flashcards about how password reset links expire
-in ~/projects/my-app.
-
-Walk me through the normal flow, how the components interact, and what
-happens when something goes wrong. Mix question types and cite the code
-that supports each answer.
-
-Follow AGENTS.md and CONTENT.md. Choose a unique deck ID, verify the
-answers, validate the deck, and stamp it. Leave the source repo unchanged
-and keep the deck local.
-```
+> Create a new deck of 10 flashcards about how password reset links expire
+> in ~/projects/my-app.
+>
+> Walk me through the normal flow, how the components interact, and what
+> happens when something goes wrong. Mix question types and cite the code
+> that supports each answer.
+>
+> Follow AGENTS.md and CONTENT.md. Choose a unique deck ID, verify the
+> answers, validate the deck, and stamp it. Leave the source repo unchanged
+> and keep the deck local.
 
 When the agent finishes, open **Decks** and select the new title. Start with
 **Notes** for an overview or **Study** to try the questions.
@@ -45,12 +43,10 @@ When the agent finishes, open **Decks** and select the new title. Start with
 Pull the latest code in the source repo, then replace `password-reset` with
 your deck’s folder name under `content/decks/`.
 
-```text
-Refresh the password-reset deck using AGENTS.md and CONTENT.md.
-Check what changed since the last verification. Update the questions,
-notes, glossary, and code links. Keep existing card IDs so I keep my
-progress. Verify the answers, validate the deck, and stamp it.
-```
+> Refresh the password-reset deck using AGENTS.md and CONTENT.md.
+> Check what changed since the last verification. Update the questions,
+> notes, glossary, and code links. Keep existing card IDs so I keep my
+> progress. Verify the answers, validate the deck, and stamp it.
 
 </details>
 
