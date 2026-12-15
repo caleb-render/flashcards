@@ -1,8 +1,12 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { expandHome } from './nvim';
+import { homedir } from 'node:os';
 import type { Card, DeckManifest, Glossary, GlossaryTerm, Ref, RepoConfig, Topic } from '../src/types';
+
+export function expandHome(p: string) {
+  return p.replace(/^~(?=\/|$)/, homedir()).replace(/^\$HOME(?=\/|$)/, homedir());
+}
 
 export const ROOT = resolve(import.meta.dirname, '..');
 export const DECKS_DIR = join(ROOT, 'content', 'decks');

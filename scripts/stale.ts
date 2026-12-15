@@ -9,8 +9,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { allRefs, c, git, loadDecks, parseArgs, symbolBlock } from './lib';
-import { expandHome } from './nvim';
+import { allRefs, c, expandHome, git, loadDecks, parseArgs, symbolBlock } from './lib';
 
 const { opts } = parseArgs();
 

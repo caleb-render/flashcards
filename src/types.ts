@@ -62,7 +62,7 @@ export interface RepoConfig {
   path: string;
   /** owner/name on GitHub, optional */
   github?: string;
-  /** Branch for GitHub links, default "master" */
+  /** Branch for GitHub links, defaults to the remote HEAD */
   branch?: string;
   /** Commit the content was last checked against */
   verifiedAgainst?: { commit: string; date: string };

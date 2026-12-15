@@ -30,7 +30,8 @@ Treat that checkout as read-only. Trace the main flow and one failure case
 in the code. Start with overview notes and 10 questions covering concepts,
 component interactions and implementation details. Mix question types.
 Cite a real file and symbol for each answer. Skip unverifiable claims and
-secrets. Include watch paths and define unfamiliar terms in the glossary.
+secrets. For GitHub repos, set github to owner/repo and branch to the
+branch being studied. Include watch paths and define unfamiliar terms in the glossary.
 Run npm run refresh -- --deck <deck-id>, fix warnings and errors, and
 after checking the answers run npm run refresh -- --deck <deck-id> --stamp.
 Report any gaps. Leave the example unchanged and do not commit the deck.
@@ -72,21 +73,13 @@ blank, and put-in-order. Levels are **High level** (product and concepts),
 Progress lives in the browser's localStorage. Back it up with Export on the
 home page (`#/`).
 
-### Optional Neovim integration
+### Code links
 
-Click a `path:line` link on a card to open that file in Neovim. The dev server
-sends `:drop +LINE file` to a Neovim listening on
-`/tmp/flashcards-nvim.sock`. If none is running, on macOS the first click opens a
-Ghostty window (or Terminal.app) with one in the deck's repo, and later clicks
-reuse it and bring its window to the front. Close it whenever you like; the
-next click opens a new one.
-
-If nothing listens on that socket, a click uses your only running Neovim, if
-exactly one is running. Set `FLASHCARDS_NVIM=/path/to.sock` to always use a
-specific Neovim. Set `FLASHCARDS_NO_NVIM=1` to never open a window; when there is
-no Neovim to use, the link then copies `nvim +LINE /path/to/file` to the
-clipboard. The small **GH** link opens the
-file on GitHub.
+Click a file path to open GitHub in a new tab at the referenced line. Set
+`github` to `owner/repo` in the deck’s repo configuration and optionally set
+`branch` (defaults to `HEAD`). For this checkout (`path: "."`), Vite can infer
+the GitHub repository from the Git remote named `origin`. Without a GitHub
+repository, paths appear as selectable text.
 
 ## Refresh a deck
 

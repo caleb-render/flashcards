@@ -1,31 +1,23 @@
-import { defineConfig, type Plugin } from 'vite';
+import { execFileSync } from 'node:child_process';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { openInNvim } from './scripts/nvim';
 
-/** POST /__open {repoPath, path, line} opens the file in Neovim, opening a new nvim window on first use. */
-function nvimOpener(): Plugin {
-  return {
-    name: 'nvim-opener',
-    configureServer(server) {
-      server.middlewares.use('/__open', (req, res) => {
-        let body = '';
-        req.on('data', (c) => (body += c));
-        req.on('end', async () => {
-          res.setHeader('content-type', 'application/json');
-          try {
-            const { repoPath, path, line } = JSON.parse(body);
-            const result = await openInNvim(repoPath, path, Number(line) || 1);
-            res.end(JSON.stringify(result));
-          } catch (e) {
-            res.end(JSON.stringify({ ok: false, error: String(e) }));
-          }
-        });
-      });
-    },
-  };
+// A deck studying this checkout can link to its GitHub fork without hardcoding an owner.
+function githubOrigin() {
+  try {
+    const url = execFileSync('git', ['remote', 'get-url', 'origin'], {
+      cwd: import.meta.dirname,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return url.match(/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/i)?.[1];
+  } catch {
+    return undefined;
+  }
 }
 
 export default defineConfig({
-  plugins: [react(), nvimOpener()],
+  plugins: [react()],
+  define: { 'import.meta.env.CHECKOUT_GITHUB': JSON.stringify(githubOrigin() ?? '') },
   server: { port: 5199 },
 });

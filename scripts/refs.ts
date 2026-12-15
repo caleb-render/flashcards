@@ -8,8 +8,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { allRefs, c, findSymbol, git, loadDecks, parseArgs, repoDir, writeJson } from './lib';
-import { expandHome } from './nvim';
+import { allRefs, c, expandHome, findSymbol, git, loadDecks, parseArgs, repoDir, writeJson } from './lib';
 
 const { flags, opts } = parseArgs();
 const write = !flags.has('check');
