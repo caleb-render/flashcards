@@ -16,30 +16,48 @@ npm start
 Vite opens the app at http://localhost:5199 by default. Use `npm run dev` to
 start without opening a browser. Studying the example needs no other checkout.
 
-## Generate a question set
+## Prompt
 
-Open this project in a coding agent that can also read the Git checkout you
-want to study. Replace the three placeholders below. Pick a unique deck ID
-like `reading-lists`. The agent writes JSON directly, so no model key or
-generation service is needed in the app.
+Open the **Flashcards** project in your coding agent and give it read access
+to the repo you want to study. Copy the prompt below, replacing **how password
+reset links expire** with your topic and **~/projects/my-app** with the path
+to your local checkout.
 
 ```text
-Read AGENTS.md and CONTENT.md. Create content/decks/<deck-id>/ to teach
-<feature or workflow> from the local Git checkout at <absolute-path>.
-Treat that checkout as read-only. Trace the main flow and one failure case
-in the code. Start with overview notes and 10 questions covering concepts,
-component interactions and implementation details. Mix question types.
-Cite a real file and symbol for each answer. Skip unverifiable claims and
-secrets. For GitHub repos, set github to owner/repo and branch to the
-branch being studied. Include watch paths and define unfamiliar terms in the glossary.
-Run npm run refresh -- --deck <deck-id>, fix warnings and errors, and
-after checking the answers run npm run refresh -- --deck <deck-id> --stamp.
-Report any gaps. Leave the example unchanged and do not commit the deck.
+Create a new deck of 10 flashcards about how password reset links expire
+in ~/projects/my-app.
+
+Walk me through the normal flow, how the components interact, and what
+happens when something goes wrong. Mix question types and cite the code
+that supports each answer.
+
+Follow AGENTS.md and CONTENT.md. Choose a unique deck ID, verify the
+answers, validate the deck, and stamp it. Leave the source repo unchanged
+and keep the deck local.
 ```
 
-Open **Decks** and select the new title. Vite picks up JSON edits automatically.
+When the agent finishes, open **Decks** and select the new title. Start with
+**Notes** for an overview or **Study** to try the questions.
+
+<details>
+<summary>Prompt to update an existing deck after the code changes</summary>
+
+Pull the latest code in the source repo, then replace `password-reset` with
+your deck’s folder name under `content/decks/`.
+
+```text
+Refresh the password-reset deck using AGENTS.md and CONTENT.md.
+Check what changed since the last verification. Update the questions,
+notes, glossary, and code links. Keep existing card IDs so I keep my
+progress. Verify the answers, validate the deck, and stamp it.
+```
+
+</details>
+
+## Local decks
+
 For manual authoring, see the [example files](content/decks/example/) and
-[content guide](CONTENT.md).
+[content guide](CONTENT.md). Vite picks up JSON edits automatically.
 
 **Keep personal content local.** Git ignores other deck directories by default.
 Vite includes every local deck, including repo paths, in the running app and
@@ -80,23 +98,6 @@ Click a file path to open GitHub in a new tab at the referenced line. Set
 `branch` (defaults to `HEAD`). For this checkout (`path: "."`), Vite can infer
 the GitHub repository from the Git remote named `origin`. Without a GitHub
 repository, paths appear as selectable text.
-
-## Refresh a deck
-
-After pulling changes in the source checkout, give your agent this prompt
-with the same deck ID as before.
-
-```text
-Read CONTENT.md and run npm run refresh -- --deck <deck-id>.
-Re-read the changed code, update notes, cards and glossary entries, and
-cover new behavior under the watch paths. Keep IDs stable for existing
-questions so progress survives. Resolve any missing files or symbols.
-After verifying the answers, run npm run refresh -- --deck <deck-id> --stamp.
-```
-
-Refresh reports changes since the last verified commit, updates reference
-lines and validates the deck. Stamping advances the baseline. For a read-only
-change report use `npm run stale -- --deck <deck-id>`.
 
 ## Sanity checks
 
